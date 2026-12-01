@@ -28,11 +28,27 @@ import "../Stylesheet/gallery-management.css";
 // Put this in the frontend .env file:  REACT_APP_API_URL=https://your-api-domain.com
 
 const API_URL = (
-  process.env.REACT_APP_API_URL || "http://localhost:5000"
+  process.env.REACT_APP_API_URL || "https://extra-peachpuff-cod-51.hostingersite.com"
 ).replace(/\/$/, "");
 
 const MAX_FILES = 20;
-const MAX_SIZE = 5 * 1024 * 1024; // 5 MB (same limit as the backend)
+const MAX_SIZE = 1 * 1024 * 1024; // 1 MB (same limit as the backend)
+
+// JWT token helpers (backend uses Bearer token, NOT cookies)
+const TOKEN_KEY = "adminToken";
+const getToken = () => {
+  try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
+};
+const saveToken = (t) => {
+  try { localStorage.setItem(TOKEN_KEY, t); } catch {}
+};
+const clearToken = () => {
+  try { localStorage.removeItem(TOKEN_KEY); } catch {}
+};
+const authHeaders = (extra = {}) => {
+  const t = getToken();
+  return t ? { ...extra, Authorization: `Bearer ${t}` } : extra;
+};
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 // ======================================
@@ -103,7 +119,7 @@ const TEXT = {
     adminStatus: "Admin Status",
     active: "Active",
     uploadTitle: "Upload Photos",
-    uploadLimit: (n) => `Up to ${n} photos • 5 MB each`,
+    uploadLimit: (n) => `Up to ${n} photos • 1 MB each`,
     choose: "Choose photos or drop them here",
     chooseSub: "You can select many photos at once",
     removeFile: (name) => `Remove ${name}`,
@@ -120,7 +136,7 @@ const TEXT = {
     // ---- upload / delete messages ----
     selectOne: "Please select at least one image.",
     errType: (name) => `${name}: only JPG, PNG or WEBP allowed`,
-    errSize: (name) => `${name}: larger than 5 MB`,
+    errSize: (name) => `${name}: larger than 1 MB`,
     errMax: (n) => `Only ${n} photos can be uploaded at a time`,
     uploadOk: (n) => `${n} photo${n > 1 ? "s" : ""} uploaded successfully!`,
     uploadFail: "Image upload failed.",
@@ -176,7 +192,7 @@ const TEXT = {
     adminStatus: "അഡ്മിൻ നില",
     active: "സജീവം",
     uploadTitle: "ചിത്രങ്ങൾ അപ്‌ലോഡ് ചെയ്യുക",
-    uploadLimit: (n) => `ഒരു തവണ ${n} ചിത്രങ്ങൾ വരെ • ഓരോന്നും 5 MB വരെ`,
+    uploadLimit: (n) => `ഒരു തവണ ${n} ചിത്രങ്ങൾ വരെ • ഓരോന്നും 1 MB വരെ`,
     choose: "ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ ഇവിടെ ഇടുക",
     chooseSub: "ഒരേസമയം ഒന്നിലധികം ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കാം",
     removeFile: (name) => `${name} നീക്കം ചെയ്യുക`,
@@ -193,7 +209,7 @@ const TEXT = {
     // ---- upload / delete messages ----
     selectOne: "ദയവായി കുറഞ്ഞത് ഒരു ചിത്രമെങ്കിലും തിരഞ്ഞെടുക്കുക.",
     errType: (name) => `${name}: JPG, PNG, WEBP മാത്രമേ അനുവദിക്കൂ`,
-    errSize: (name) => `${name}: 5 MB-ൽ കൂടുതലാണ്`,
+    errSize: (name) => `${name}: 1 MB-ൽ കൂടുതലാണ്`,
     errMax: (n) => `ഒരു തവണ ${n} ചിത്രങ്ങൾ മാത്രമേ അപ്‌ലോഡ് ചെയ്യാൻ കഴിയൂ`,
     uploadOk: (n) => `${n} ചിത്രങ്ങൾ വിജയകരമായി അപ്‌ലോഡ് ചെയ്തു!`,
     uploadFail: "ചിത്രം അപ്‌ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
@@ -320,10 +336,18 @@ export default function Gallery() {
 
   const checkAdmin = async () => {
     try {
+      // No token saved -> not logged in, no need to call the server
+      if (!getToken()) {
+        setIsAdmin(false);
+        return false;
+      }
+
       const response = await fetch(`${API_URL}/api/auth/me`, {
         method: "GET",
-        credentials: "include",
+        headers: authHeaders(),
       });
+
+      if (!response.ok) clearToken();
 
       setIsAdmin(response.ok);
       return response.ok;
@@ -335,6 +359,7 @@ export default function Gallery() {
 
   // Session ended (cookie lasts 2 hours) -> ask for login again
   const handleSessionExpired = () => {
+    clearToken();
     setIsAdmin(false);
     setShowDashboard(false);
     setConfirmImage(null);
@@ -367,16 +392,22 @@ export default function Gallery() {
       const response = await fetch(`${API_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify({ email, password }),
       });
 
-      await response.json().catch(() => ({}));
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         const wrong = [400, 401, 403].includes(response.status);
         throw new Error(wrong ? "invalidLogin" : "loginFail");
       }
+
+      if (!data.token) {
+        throw new Error("loginFail");
+      }
+
+      // Save the JWT token sent by the backend
+      saveToken(data.token);
 
       // Make sure the browser really kept the session cookie
       const authenticated = await checkAdmin();
@@ -412,15 +443,12 @@ export default function Gallery() {
 
   const handleLogout = async () => {
     try {
-      const response = await fetch(`${API_URL}/api/auth/logout`, {
+      await fetch(`${API_URL}/api/auth/logout`, {
         method: "POST",
-        credentials: "include",
-      });
+        headers: authHeaders(),
+      }).catch(() => {});
 
-      if (!response.ok) {
-        throw new Error("logoutFail");
-      }
-
+      clearToken();
       setIsAdmin(false);
       setShowDashboard(false);
       setShowLogin(false);
@@ -525,9 +553,10 @@ export default function Gallery() {
       // Field name must match backend upload.array("images")
       files.forEach((item) => formData.append("images", item.file));
 
+      // Do NOT set Content-Type here - the browser sets it for FormData
       const response = await fetch(`${API_URL}/api/gallery/upload`, {
         method: "POST",
-        credentials: "include",
+        headers: authHeaders(),
         body: formData,
       });
 
@@ -572,7 +601,7 @@ export default function Gallery() {
     try {
       const response = await fetch(`${API_URL}/api/gallery/${id}`, {
         method: "DELETE",
-        credentials: "include",
+        headers: authHeaders(),
       });
 
       await response.json().catch(() => ({}));
