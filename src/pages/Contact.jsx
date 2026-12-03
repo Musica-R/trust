@@ -23,9 +23,39 @@ const UPI_NAME = "Olappamanna Bhagavathy Charitable Trust";
 // WhatsApp number (country code + number, digits only) -> +91 87145 60216
 const WA_NUMBER = "918714560216";
 
+// Language-specific text for the UPI / QR section and tax note
+const EXTRA = {
+  en: {
+    tax: "Donations are eligible for tax exemption under Section 80G of the Income Tax Act.",
+    qrTitle: "Donate via UPI",
+    qrText:
+      "Scan the QR code with any UPI app (GPay, PhonePe, Paytm, BHIM) or pay directly to the UPI ID below.",
+    upi: "UPI ID",
+    qrPay: "Pay with UPI app",
+    qrNote:
+      "After you donate, please send the payment screenshot to us on WhatsApp so we can acknowledge your contribution.",
+    qrWa: "Send screenshot on WhatsApp",
+    qrAlt: "UPI QR code",
+  },
+  ml: {
+    tax: "സംഭാവനകൾക്ക് ആദായനികുതി നിയമത്തിലെ സെക്ഷൻ 80G പ്രകാരം നികുതി ഇളവിന് അർഹതയുണ്ട്.",
+    qrTitle: "UPI വഴി സംഭാവന ചെയ്യുക",
+    qrText:
+      "ഏതെങ്കിലും UPI ആപ്പ് (GPay, PhonePe, Paytm, BHIM) ഉപയോഗിച്ച് QR കോഡ് സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ താഴെയുള്ള UPI ഐഡിയിലേക്ക് നേരിട്ട് പണമടയ്ക്കുക.",
+    upi: "UPI ഐഡി",
+    qrPay: "UPI ആപ്പ് വഴി പണമടയ്ക്കുക",
+    qrNote:
+      "സംഭാവന ചെയ്ത ശേഷം, പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് ഞങ്ങൾക്ക് WhatsApp-ൽ അയച്ചുതരിക, അങ്ങനെ നിങ്ങളുടെ സംഭാവന ഞങ്ങൾക്ക് അംഗീകരിക്കാൻ കഴിയും.",
+    qrWa: "സ്ക്രീൻഷോട്ട് WhatsApp-ൽ അയയ്ക്കുക",
+    qrAlt: "UPI QR കോഡ്",
+  },
+};
+
 export default function Contact() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const c = t.con;
+  const x = EXTRA[lang] || EXTRA.en; // picks text by current language
+
   const [f, setF] = useState({ name: "", mail: "", msg: "" });
   const [copied, setCopied] = useState("");
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
@@ -61,12 +91,10 @@ export default function Contact() {
   ];
 
   // 80G tax exemption note (shown near both donation areas)
-  const taxText =
-    c.tax || "Donations are eligible for tax exemption under Section 80G of the Income Tax Act.";
   const TaxNote = () => (
     <div className="bct-tax">
       <FaFileInvoice />
-      <p>{taxText}</p>
+      <p>{x.tax}</p>
     </div>
   );
 
@@ -146,24 +174,22 @@ export default function Contact() {
           <Reveal>
             <div className="bct-qr">
               <div className="bct-qr-img">
-                <img src="/assets/qr.jpg" alt={`${UPI_NAME} UPI QR code`} loading="lazy" />
+                <img src="/assets/qr.jpg" alt={`${UPI_NAME} ${x.qrAlt}`} loading="lazy" />
               </div>
 
               <div className="bct-qr-info">
                 <h2 className="bct-h2">
                   <FaQrcode style={{ marginRight: 10, verticalAlign: "-3px" }} />
-                  {c.qrTitle || "Donate via UPI"}
+                  {x.qrTitle}
                 </h2>
-                <p className="bct-body">
-                  {c.qrText || "Scan the QR code with any UPI app (GPay, PhonePe, Paytm, BHIM) or pay directly to the UPI ID below."}
-                </p>
+                <p className="bct-body">{x.qrText}</p>
 
                 <TaxNote />
 
                 <div className="bct-bank">
                   <div className="bct-bank-row">
                     <FaQrcode />
-                    <span><small>{c.upi || "UPI ID"}</small><b>{UPI_ID}</b></span>
+                    <span><small>{x.upi}</small><b>{UPI_ID}</b></span>
                     <button type="button" onClick={() => copy("upi", UPI_ID)} aria-label={c.copy}>
                       {copied === "upi" ? <FaCheck /> : <FaRegCopy />}
                     </button>
@@ -171,20 +197,17 @@ export default function Contact() {
                 </div>
 
                 <a className="bct-btn bct-btn-gold bct-qr-pay" href={upiLink}>
-                  {c.qrPay || "Pay with UPI app"}
+                  {x.qrPay}
                 </a>
 
                 <div className="bct-qr-note">
                   <FaWhatsapp />
-                  <p>
-                    {c.qrNote ||
-                      "After you donate, please send the payment screenshot to us on WhatsApp so we can acknowledge your contribution."}
-                  </p>
+                  <p>{x.qrNote}</p>
                 </div>
 
                 <a className="bct-btn bct-btn-green" href={waLink} target="_blank" rel="noopener noreferrer">
                   <FaWhatsapp style={{ marginRight: 8, verticalAlign: "-2px" }} />
-                  {c.qrWa || "Send screenshot on WhatsApp"}
+                  {x.qrWa}
                 </a>
               </div>
             </div>
