@@ -6,11 +6,11 @@ export const diaMore = {
             ["1", "Own dialysis unit planned"],
         ],
         helpTitle: "How we help kidney patients",
-        helpSub: "Support we already give, within the limits of our funds.",
+        helpSub: "Support we already give, within the limits of our fund.",
         help: [
             ["Dialysis kits", "We give patients the supplies needed for a dialysis session. One kit costs ₹1,200."],
             ["Travel support", "We pay travel costs so patients can reach the dialysis facilities they depend on."],
-            ["Help for serious cases", "We assist patients with serious kidney illness in Mundur, Kongad and nearby areas, as far as our funds allow."],
+            ["Help for serious cases", "We assist patients with serious kidney illness in Mundur, Kongad and nearby areas, as far as our fund allow."],
         ],
         whyTitle: "Why a centre close to home matters",
         whyText: "Dialysis is not a one-time treatment. Patients return again and again, and every trip to a far-away facility costs money, time and strength. Our own centre would let patients in Mundur, Kongad and nearby areas get treatment without travelling far.",
@@ -23,7 +23,7 @@ export const diaMore = {
         road: [
             ["Today", "Dialysis kits and travel support for patients who need them."],
             ["Next", "Build our own dialysis unit so patients no longer travel far for treatment."],
-            ["How it is funded", "Public donations and the trust's own funds."],
+            ["How it is funded", "Public donations and the trust's own fund."],
         ],
         helpUsTitle: "How you can help",
         helpUs: [
@@ -31,7 +31,7 @@ export const diaMore = {
             ["Donate to the centre", "Every contribution brings our own dialysis unit closer. Bank details are on the Contact page.", "Donate now"],
             ["Call us", "Know a patient who needs help, or want to support in another way? Speak to us directly.", "Call the trust"],
         ],
-        note: "Help is given within the limits of the trust's funds.",
+        note: "Help is given within the limits of the trust's fund.",
     },
     ml: {
         stats: [

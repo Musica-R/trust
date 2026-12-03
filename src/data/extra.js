@@ -5,7 +5,7 @@ export const extra = {
     story: {
       title: "On the path of service, through the strength of unity.",
       text: "Our guiding principle is “Living Together and Engaging in Humanitarian Service.” We walk beside palliative care patients and their families, so no one in Mundur and Kongad faces illness alone.",
-      points: ["Formed in 2022 at the special initiative of Sri O.M.C. Neelakandan Namboothiripad", "Works with palliative care centres, health institutions and doctors in Kongad and Mundur", "Runs on public donations and the trust's own funds"],
+      points: ["Formed in 2022 at the special initiative of Sri O.M.C. Neelakandan Namboothiripad", "Works with palliative care centres, health institutions and doctors in Kongad and Mundur", "Runs on public donations and the trust's own fund"],
     },
     equipHome: { title: "Equipment that changes a home", sub: "Each item is given to a patient who cannot afford it. You can sponsor one.", sponsor: "Sponsor this" },
     equipDesc: [
