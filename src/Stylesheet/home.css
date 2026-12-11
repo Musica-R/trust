@@ -1285,6 +1285,55 @@
   transform: none
 }
 
+/* temple website link */
+.bct-sh-visit-wrap {
+  margin-top: 22px
+}
+
+.bct-sh-visit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--bct-green);
+  color: var(--bct-gold);
+  border: 2px solid var(--bct-gold);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .3s, box-shadow .3s, background .3s, color .3s
+}
+
+.bct-sh-visit svg {
+  font-size: .85em;
+  transition: transform .3s
+}
+
+.bct-sh-visit:hover {
+  background: var(--bct-gold);
+  color: var(--bct-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(20, 41, 29, .25)
+}
+
+.bct-sh-visit:hover svg {
+  transform: translate(3px, -3px)
+}
+
+@media (max-width:768px) {
+  .bct-sh-visit-wrap {
+    text-align: center
+  }
+}
+
+@media (max-width:520px) {
+  .bct-sh-visit {
+    padding: 10px 20px;
+    font-size: .9rem
+  }
+}
+
 @media (max-width:1024px) {
   .bct-gl-grid {
     grid-template-rows: repeat(2, 190px)

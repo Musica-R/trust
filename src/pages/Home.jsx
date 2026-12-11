@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { FaUtensils, FaWheelchair, FaBus, FaClinicMedical, FaTint, FaHome, FaArrowRight, FaWind, FaBed, FaProcedures, FaWalking, FaLeaf, FaQuoteLeft, FaChevronLeft, FaChevronRight, FaCheckCircle, FaPlaceOfWorship, FaHandHoldingHeart, FaPrayingHands, FaCompass, FaUsers, FaCalendarAlt, FaLandmark } from "react-icons/fa";
+import { FaUtensils, FaWheelchair, FaBus, FaClinicMedical, FaTint, FaHome, FaArrowRight, FaWind, FaBed, FaProcedures, FaWalking, FaLeaf, FaQuoteLeft, FaChevronLeft, FaChevronRight, FaCheckCircle, FaPlaceOfWorship, FaHandHoldingHeart, FaPrayingHands, FaCompass, FaUsers, FaCalendarAlt, FaLandmark, FaExternalLinkAlt } from "react-icons/fa";
 import { useLang } from "../context/LangContext";
 import { img, helpImgs, homeGallery } from "../data/images";
 import { trust } from "../data/content";
@@ -38,6 +38,8 @@ const timeline = {
     ],
   },
 };
+
+const TEMPLE_URL = "https://www.kunnapullikavu.com/";
 
 /* Full-width highlighted trust caption (styles in Stylesheet/caption.css) */
 function CaptionBanner({ lang }) {
@@ -392,6 +394,17 @@ export default function Home() {
                 <span className="bct-sh-tag"><FaPlaceOfWorship /> {sh.tag}</span>
                 <AnimText key={`sht-${lang}`} as="h2" text={sh.title} className="bct-h2" step={90} />
                 <AnimText key={`shx-${lang}`} text={sh.text} className="bct-lead" step={36} />
+
+                <Reveal delay={300} className="bct-sh-visit-wrap">
+                  <a
+                    href={TEMPLE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bct-sh-visit"
+                  >
+                    {sh.visit} <FaExternalLinkAlt />
+                  </a>
+                </Reveal>
               </div>
             </div>
 
