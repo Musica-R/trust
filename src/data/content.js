@@ -41,7 +41,7 @@ export const content = {
     },
     homeShrine: {
       tag: "Our temple",
-      title: "ThiruKunnappulli Bhagavathy Temple",
+      title: "Thirukunnappullikkavu Bhagavathy Temple",
       visit: "Visit Temple Website",
       text: "The temple at Thiru Kunnappullikkavu, Kongad is the heart of our community and the home of our charitable work. Devotees come here to pray, and the temple stands behind the Trust in caring for those in need.",
       facts: [
@@ -161,7 +161,7 @@ export const content = {
     },
     homeShrine: {
       tag: "ഞങ്ങളുടെ ക്ഷേത്രം",
-      title: "തിരുകുന്നപ്പുള്ളി ഭഗവതി ക്ഷേത്രം",
+      title: "തിരുഃകുന്നപ്പുള്ളിക്കാവ് ഭഗവതി ക്ഷേത്രം",
       visit: "ക്ഷേത്ര വെബ്സൈറ്റ് സന്ദർശിക്കുക",
       text: "കോങ്ങാട് തിരുകുന്നപ്പുള്ളിക്കാവിലെ ക്ഷേത്രമാണ് ഞങ്ങളുടെ നാടിന്റെ ഹൃദയവും ജീവകാരുണ്യ പ്രവർത്തനങ്ങളുടെ കേന്ദ്രവും. ഭക്തർ ഇവിടെ പ്രാർത്ഥിക്കാനെത്തുന്നു; ആവശ്യക്കാർക്ക് കരുതലേകുന്ന ട്രസ്റ്റിന് ക്ഷേത്രം താങ്ങായി നിൽക്കുന്നു.",
       facts: [

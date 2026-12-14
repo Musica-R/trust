@@ -1,0 +1,200 @@
+/* ---------- Latest news: Palliative Kudumba Sangamam (prefix: ks-) ---------- */
+.ks-sec {
+  position: relative;
+}
+
+.ks-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 18px 0 34px;
+}
+
+.ks-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #dbe5dc;
+  color: var(--bct-green);
+  font-weight: 600;
+  font-size: .92rem;
+  box-shadow: 0 4px 12px rgba(20, 41, 29, .06);
+}
+
+.ks-chip svg {
+  color: var(--bct-gold);
+}
+
+.ks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.ks-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #dbe5dc;
+  border-top: 4px solid var(--bct-gold);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(20, 41, 29, .08);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.ks-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(20, 41, 29, .14);
+}
+
+.ks-card-wide {
+  grid-column: 1 / -1;
+}
+
+.ks-pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--bct-deep);
+  cursor: zoom-in;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.ks-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s;
+}
+
+.ks-pic:hover img {
+  transform: scale(1.05);
+}
+
+.ks-body {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 22px 22px;
+}
+
+.ks-no {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bct-green);
+  color: var(--bct-gold);
+  font-family: var(--bct-head);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.ks-body p {
+  margin: 0;
+  color: var(--bct-ink);
+  line-height: 1.65;
+  font-size: 1rem;
+}
+
+/* cards that hold several photos */
+.ks-multi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--bct-deep);
+}
+
+.ks-multi .ks-pic {
+  aspect-ratio: 4 / 3;
+}
+
+/* ---------- lightbox ---------- */
+.ks-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 20, 14, .92);
+}
+
+.ks-lb img {
+  max-width: 100%;
+  max-height: 86vh;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+
+.ks-lb-btn {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.ks-lb-btn:hover {
+  background: var(--bct-gold);
+  color: var(--bct-deep);
+}
+
+.ks-lb-close { top: 18px; right: 18px; }
+.ks-lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.ks-lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+.ks-lb-cap {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  text-align: center;
+  color: #fff;
+  font-size: .95rem;
+  background: rgba(0, 0, 0, .45);
+  padding: 8px 16px;
+  border-radius: 12px;
+}
+
+@media (max-width: 760px) {
+  .ks-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .ks-body {
+    padding: 16px 16px 20px;
+  }
+
+  .ks-multi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ks-multi .ks-pic:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .ks-lb-prev { left: 8px; }
+  .ks-lb-next { right: 8px; }
+}
