@@ -1,4 +1,4 @@
-/* ---------- hero: goddess (left 40%) + temple (right 60%) ---------- */
+/* ---------- hero: goddess (left 40%) + Home.jpeg trust building (right 60%, covers the whole panel) ---------- */
 .bct-hero {
   position: relative;
   overflow: hidden;
@@ -19,10 +19,20 @@
   background-position: center top
 }
 
+/* Home.jpeg fills the whole right panel (no empty background); anchored right so the sign board and ambulance stay in view */
 .bct-hero-bg-r {
   right: 0;
   width: 60%;
-  background-position: center
+  background-size: cover;
+  background-position: right center
+}
+
+/* soft dark fade at the bottom so the text stays readable over the ground area */
+.bct-hero-bg-r::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 32, 22, .92) 0%, rgba(12, 32, 22, .78) 28%, rgba(12, 32, 22, 0) 56%)
 }
 
 .bct-hero .bct-hero-in {
@@ -31,6 +41,7 @@
   max-width: none;
   margin: 0;
   padding: 0;
+  align-self: stretch;
   display: grid;
   grid-template-columns: 40% 60%;
   align-items: center
@@ -47,9 +58,14 @@
 }
 
 .bct-hero-right {
-  padding-left: 210px;
-  padding-right: 60px;
+  padding: 0;
+  align-self: end;
   text-align: left
+}
+
+/* text sits at the bottom of the picture, clear of the sign board */
+.bct-hero-rtxt {
+  padding: 40px 60px 56px 210px
 }
 
 .bct-hero h1,
@@ -99,9 +115,8 @@
     padding-left: 24px
   }
 
-  .bct-hero-right {
-    padding-left: 150px;
-    padding-right: 30px
+  .bct-hero-rtxt {
+    padding: 30px 30px 44px 150px
   }
 }
 
@@ -133,10 +148,20 @@
     height: 400px
   }
 
-  /* full temple image, nothing cropped */
+  /* full Home.jpeg, nothing cropped, no empty bands */
   .bct-hero-bg-r {
     order: 3;
-    aspect-ratio: 16 / 9
+    height: auto;
+    aspect-ratio: 1600 / 533;
+    background-size: 100% 100%
+  }
+
+  .bct-hero-bg-r::after {
+    display: none
+  }
+
+  .bct-hero-rtxt {
+    padding: 0 20px
   }
 
   .bct-hero .bct-hero-in {
@@ -157,9 +182,14 @@
     padding: 0
   }
 
-  .bct-hero-left,
-  .bct-hero-right {
+  .bct-hero-left {
     padding: 0 20px;
+    text-align: center
+  }
+
+  .bct-hero-right {
+    padding: 0;
+    align-self: auto;
     text-align: center
   }
 

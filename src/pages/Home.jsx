@@ -324,7 +324,7 @@ export default function Home() {
 
       <section className="bct-hero">
         <div className="bct-hero-bg bct-hero-bg-l" style={{ backgroundImage: "url(/assets/cnew3.jpeg)" }} />
-        <div className="bct-hero-bg bct-hero-bg-r" style={{ backgroundImage: "url(/assets/cnew4.jpeg)" }} />
+        <div className="bct-hero-bg bct-hero-bg-r" style={{ backgroundImage: "url(/assets/Home.jpeg)" }} />
 
         <div className="bct-wrap bct-hero-in">
           <div className="bct-hero-side bct-hero-left">
@@ -336,11 +336,13 @@ export default function Home() {
           </Reveal>
 
           <div className="bct-hero-side bct-hero-right">
-            <AnimText key={`s-${lang}`} text={h.sub} className="bct-hero-sub" step={45} />
-            <Reveal delay={600} className="bct-btns">
-              <Link to="/contact" className="bct-btn bct-btn-gold">{h.donate}</Link>
-              <Link to="/about" className="bct-btn bct-btn-line">{h.learn}</Link>
-            </Reveal>
+            <div className="bct-hero-rtxt">
+              <AnimText key={`s-${lang}`} text={h.sub} className="bct-hero-sub" step={45} />
+              <Reveal delay={600} className="bct-btns">
+                <Link to="/contact" className="bct-btn bct-btn-gold">{h.donate}</Link>
+                <Link to="/about" className="bct-btn bct-btn-line">{h.learn}</Link>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>
