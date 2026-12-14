@@ -1,5 +1,5 @@
-import React from "react";
-import { FaUserCircle } from "react-icons/fa";
+import React, { useState } from "react";
+import { FaUserCircle, FaPrayingHands } from "react-icons/fa";
 import { useLang } from "../context/LangContext";
 import { trusteeEn } from "../data/extra";
 import { AnimText, Reveal } from "./Reveal";
@@ -14,6 +14,7 @@ const initials = (n) => {
 export default function Trustees() {
   const { t, lang } = useLang();
   const tr = t.trustees;
+  const [photoOk, setPhotoOk] = useState(true);
   return (
     <section className="bct-tr">
       <div className="bct-wrap">
@@ -27,10 +28,21 @@ export default function Trustees() {
               className={`bct-tr-cell ${i === 0 ? "bct-tr-cell-lead" : ""}`}
             >
               <div className={`bct-tr-card ${i === 0 ? "bct-tr-lead" : ""}`}>
-                <span className="bct-tr-av">
-                  {i === 0 ? <FaUserCircle /> : initials(trusteeEn[i])}
-                </span>
+                {i === 0 ? (
+                  <span className="bct-tr-photo">
+                    {photoOk ? (
+                      <img src="/assets/ass1.jpeg" alt={tr.photoAlt || n} draggable="false" onError={() => setPhotoOk(false)} />
+                    ) : (
+                      <FaUserCircle />
+                    )}
+                  </span>
+                ) : (
+                  <span className="bct-tr-av">{initials(trusteeEn[i])}</span>
+                )}
                 <div className="bct-tr-txt">
+                  {i === 0 && (
+                    <span className="bct-tr-tribute"><FaPrayingHands /> {tr.tribute}</span>
+                  )}
                   {i === 0 && <small>{tr.lead}</small>}
                   <b>{n}</b>
                 </div>

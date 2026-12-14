@@ -1,11 +1,11 @@
-export const trusteeEn = ["Late O. M. C. Neelakandan Namboothiripad","O.M Priyadatha","O. M. Vasudevan","O. M. Ajayakumar","O. V. Narayanan","Bindu, P. K.","O. M. Rakesh","M. D. Mani","K. P. Balan Namboothiri","R. S. Ashok Kumar","C. A. Byju","K. M. Pradeep"];
+export const trusteeEn = ["Late O. M. Neelakandan Namboothiripad","O.M Priyadatha","O. M. Vasudevan","O. M. Ajayakumar","O. V. Narayanan","Bindu, P. K.","O. M. Rakesh","M. D. Mani","K. P. Balan Namboothiri","R. S. Ashok Kumar","C. A. Byju","K. M. Pradeep"];
 
 export const extra = {
   en: {
     story: {
       title: "On the path of service, through the strength of unity.",
       text: "Our guiding principle is “Living Together and Engaging in Humanitarian Service.” We walk beside palliative care patients and their families, so no one in Mundur and Kongad faces illness alone.",
-      points: ["Formed in 2022 at the special initiative of Late Sri O.M.C. Neelakandan Namboothiripad", "Works with palliative care centres, health institutions and doctors in Kongad and Mundur", "Runs on public donations and the trust's own fund"],
+      points: ["Formed in 2022 at the special initiative of Late Sri O.M. Neelakandan Namboothiripad", "Works with palliative care centres, health institutions and doctors in Kongad and Mundur", "Runs on public donations and the trust's own fund"],
     },
     equipHome: { title: "Equipment that changes a home", sub: "Each item is given to a patient who cannot afford it. You can sponsor one.", sponsor: "Sponsor this" },
     equipDesc: [
@@ -26,7 +26,7 @@ export const extra = {
         ["Joint programme with the Lions Club, Kongad.", "Transportation assistance for palliative care patients.", "Recreational trip for palliative care patients.", "Organised transportation for patients to medical facilities."],
       ],
     },
-    trustees: { title: "Our trustees", sub: "The people who guide the trust.", lead: "Special initiative behind the trust" },
+    trustees: { title: "Our trustees", sub: "The people who guide the trust.", lead: "Special initiative behind the trust", tribute: "In loving memory", photoAlt: "Late O. M. Neelakandan Namboothiripad" },
     homeMore: {
       plansTitle: "Our care centres",
       plansSub: "Two projects we are working towards, with your help.",
@@ -42,7 +42,7 @@ export const extra = {
     story: {
       title: "ഒരുമയുടെ കരുത്തിൽ, സേവനത്തിന്റെ പാതയിൽ",
       text: "“ഒരുമിച്ച് ജീവിക്കുക, മാനവസേവനത്തിൽ ഏർപ്പെടുക” എന്നതാണ് ഞങ്ങളുടെ തത്വം. മുണ്ടൂരിലും കോങ്ങാടും ആരും രോഗത്തെ ഒറ്റയ്ക്ക് നേരിടേണ്ടി വരാതിരിക്കാൻ പാലിയേറ്റീവ് രോഗികൾക്കും കുടുംബങ്ങൾക്കും ഒപ്പം ഞങ്ങൾ നിൽക്കുന്നു.",
-      points: ["പരേതനായ ശ്രീ ഒ.എം.സി. നീലകണ്ഠൻ നമ്പൂതിരിപ്പാടിന്റെ പ്രത്യേക നേതൃത്വത്തിൽ 2022-ൽ രൂപീകരിച്ചു", "കോങ്ങാട്, മുണ്ടൂർ പ്രദേശങ്ങളിലെ പാലിയേറ്റീവ് കേന്ദ്രങ്ങൾ, ആരോഗ്യ സ്ഥാപനങ്ങൾ, ഡോക്ടർമാർ എന്നിവരുമായി സഹകരിക്കുന്നു", "പൊതുസംഭാവനകളും ട്രസ്റ്റ് ഫണ്ടുകളും കൊണ്ട് പ്രവർത്തിക്കുന്നു"],
+      points: ["പരേതനായ ശ്രീ ഒ.എം. നീലകണ്ഠൻ നമ്പൂതിരിപ്പാടിന്റെ പ്രത്യേക നേതൃത്വത്തിൽ 2022-ൽ രൂപീകരിച്ചു", "കോങ്ങാട്, മുണ്ടൂർ പ്രദേശങ്ങളിലെ പാലിയേറ്റീവ് കേന്ദ്രങ്ങൾ, ആരോഗ്യ സ്ഥാപനങ്ങൾ, ഡോക്ടർമാർ എന്നിവരുമായി സഹകരിക്കുന്നു", "പൊതുസംഭാവനകളും ട്രസ്റ്റ് ഫണ്ടുകളും കൊണ്ട് പ്രവർത്തിക്കുന്നു"],
     },
     equipHome: { title: "ഒരു വീടിനെ മാറ്റുന്ന ഉപകരണങ്ങൾ", sub: "വാങ്ങാൻ കഴിയാത്ത രോഗികൾക്കാണ് ഓരോന്നും നൽകുന്നത്. ഒരെണ്ണം നിങ്ങൾക്കും സ്പോൺസർ ചെയ്യാം.", sponsor: "സ്പോൺസർ ചെയ്യൂ" },
     equipDesc: [
@@ -64,8 +64,8 @@ export const extra = {
       ],
     },
     trustees: {
-      title: "ഞങ്ങളുടെ ട്രസ്റ്റി അംഗങ്ങൾ", sub: "ട്രസ്റ്റിനെ നയിക്കുന്നവർ.", lead: "ട്രസ്റ്റിന് പിന്നിലെ പ്രത്യേക മുൻകൈ",
-      names: ["പരേതനായ ഒ.എം.സി. നീലകണ്ഠൻ നമ്പൂതിരിപ്പാട്","ഒ. എം. പ്രിയദത്ത","ഒ.എം. വാസുദേവൻ","ഒ.എം. അജയകുമാർ","ഒ.വി. നാരായണൻ","ബിന്ദു പി.കെ.","ഒ.എം. രാകേഷ്","എം.ഡി. മണി","കെ.പി. ബാലൻ നമ്പൂതിരി","ആർ.എസ്. അശോക് കുമാർ","സി.എ. ബൈജു","കെ.എം. പ്രദീപ്"],
+      title: "ഞങ്ങളുടെ ട്രസ്റ്റി അംഗങ്ങൾ", sub: "ട്രസ്റ്റിനെ നയിക്കുന്നവർ.", lead: "ട്രസ്റ്റിന് പിന്നിലെ പ്രത്യേക മുൻകൈ", tribute: "ആദരാഞ്ജലികൾ", photoAlt: "പരേതനായ ഒ.എം. നീലകണ്ഠൻ നമ്പൂതിരിപ്പാട്",
+      names: ["പരേതനായ ഒ.എം. നീലകണ്ഠൻ നമ്പൂതിരിപ്പാട്","ഒ. എം. പ്രിയദത്ത","ഒ.എം. വാസുദേവൻ","ഒ.എം. അജയകുമാർ","ഒ.വി. നാരായണൻ","ബിന്ദു പി.കെ.","ഒ.എം. രാകേഷ്","എം.ഡി. മണി","കെ.പി. ബാലൻ നമ്പൂതിരി","ആർ.എസ്. അശോക് കുമാർ","സി.എ. ബൈജു","കെ.എം. പ്രദീപ്"],
     },
     homeMore: {
       plansTitle: "ഞങ്ങളുടെ പരിചരണ കേന്ദ്രങ്ങൾ",

@@ -174,3 +174,56 @@
     transition: none
   }
 }
+
+
+/* ---------- tribute card (late founder) ---------- */
+.bct-tr-photo {
+  flex: none;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid var(--bct-gold);
+  box-shadow: 0 0 0 6px rgba(224, 166, 43, .22), 0 10px 26px rgba(0, 0, 0, .35);
+  background: rgba(255, 255, 255, .06);
+  color: var(--bct-gold);
+  font-size: 4rem
+}
+
+.bct-tr-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block
+}
+
+.bct-tr-tribute {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--bct-gold);
+  color: var(--bct-deep);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em
+}
+
+@media (max-width:768px) {
+  .bct-tr-photo {
+    width: 104px;
+    height: 104px
+  }
+}
+
+@media (max-width:520px) {
+  .bct-tr-photo {
+    width: 112px;
+    height: 112px
+  }
+}
