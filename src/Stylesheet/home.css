@@ -91,6 +91,20 @@
   display: block
 }
 
+@media (max-width:1300px) {
+  .bct-hero .bct-hero-in {
+    padding: 120px 30px 44px;
+    gap: 32px
+  }
+
+  .bct-hero-oval {
+    top: 60px;
+    left: 30px;
+    width: 142px
+  }
+}
+
+
 @media (max-width:1100px) {
   .bct-hero .bct-hero-in {
     padding: 120px 30px 44px;
