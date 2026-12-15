@@ -71,7 +71,7 @@
 /* deity image in an oval frame, like a logo (light shadow) */
 .bct-hero-oval {
   position: absolute;
-  top: 110px;
+  top: 65px;
   left: 60px;
   z-index: 3;
   width: 207px;
