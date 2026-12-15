@@ -322,9 +322,9 @@ export default function Home() {
     <>
 
 
+      {/* Hero: Home.jpeg covers the whole section, deity oval logo in the centre, text at the bottom */}
       <section className="bct-hero">
-        <div className="bct-hero-bg bct-hero-bg-l" style={{ backgroundImage: "url(/assets/cnew3.jpeg)" }} />
-        <div className="bct-hero-bg bct-hero-bg-r" style={{ backgroundImage: "url(/assets/Home.jpeg)" }} />
+        <div className="bct-hero-bg" style={{ backgroundImage: "url(/assets/Home1.jpeg)" }} />
 
         <div className="bct-wrap bct-hero-in">
           <div className="bct-hero-side bct-hero-left">

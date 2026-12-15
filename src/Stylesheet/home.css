@@ -1,76 +1,63 @@
-/* ---------- hero: goddess (left 40%) + Home.jpeg trust building (right 60%, covers the whole panel) ---------- */
+/* ---------- hero: Home.jpeg covers the whole section, deity oval (cnew3.jpeg) sits in the top-left corner like a logo ---------- */
 .bct-hero {
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  min-height: min(92vh, 780px);
   background: var(--bct-deep)
 }
 
 .bct-hero-bg {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  inset: 0;
   background-size: cover;
+  background-position: center;
   background-repeat: no-repeat
 }
 
-.bct-hero-bg-l {
-  left: 0;
-  width: 40%;
-  background-position: center top
-}
-
-/* Home.jpeg fills the whole right panel (no empty background); anchored right so the sign board and ambulance stay in view */
-.bct-hero-bg-r {
-  right: 0;
-  width: 60%;
-  background-size: cover;
-  background-position: right center
-}
-
-/* soft dark fade at the bottom so the text stays readable over the ground area */
-.bct-hero-bg-r::after {
+/* light dark fade at the bottom so the text stays readable */
+.bct-hero-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(12, 32, 22, .92) 0%, rgba(12, 32, 22, .78) 28%, rgba(12, 32, 22, 0) 56%)
+  background: linear-gradient(to top, rgba(12, 32, 22, .78) 0%, rgba(12, 32, 22, .5) 24%, rgba(12, 32, 22, 0) 52%)
 }
 
+/* 2 columns: title | subtitle + buttons (oval is positioned in the corner) */
 .bct-hero .bct-hero-in {
   position: relative;
   z-index: 2;
   max-width: none;
+  width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 130px 60px 56px;
   align-self: stretch;
   display: grid;
-  grid-template-columns: 40% 60%;
-  align-items: center
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end
 }
 
 .bct-hero-side {
-  padding: 40px 0
+  padding: 0
 }
 
 .bct-hero-left {
-  padding-right: 210px;
-  padding-left: 40px;
-  text-align: center
-}
-
-.bct-hero-right {
-  padding: 0;
-  align-self: end;
   text-align: left
 }
 
-/* text sits at the bottom of the picture, clear of the sign board */
+.bct-hero-right {
+  text-align: left
+}
+
 .bct-hero-rtxt {
-  padding: 40px 60px 56px 210px
+  padding: 0
 }
 
 .bct-hero h1,
 .bct-hero-right .bct-hero-sub {
-  text-shadow: none
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .4)
 }
 
 .bct-hero h1 {
@@ -81,19 +68,19 @@
   margin: 0
 }
 
-/* goddess oval sits exactly on the 40% / 60% split */
+/* deity image in an oval frame, like a logo (light shadow) */
 .bct-hero-oval {
   position: absolute;
-  top: 50%;
-  left: 40%;
-  margin: -255px 0 0 -170px;
-  width: 340px;
+  top: 110px;
+  left: 60px;
+  z-index: 3;
+  width: 207px;
   aspect-ratio: 2 / 3;
   border-radius: 50%;
   border: 5px solid var(--bct-gold);
   overflow: hidden;
   background: var(--bct-deep);
-  box-shadow: none
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .28)
 }
 
 .bct-hero-oval img {
@@ -105,95 +92,48 @@
 }
 
 @media (max-width:1100px) {
+  .bct-hero .bct-hero-in {
+    padding: 120px 30px 44px;
+    gap: 32px
+  }
+
   .bct-hero-oval {
-    width: 250px;
-    margin: -187px 0 0 -125px
-  }
-
-  .bct-hero-left {
-    padding-right: 150px;
-    padding-left: 24px
-  }
-
-  .bct-hero-rtxt {
-    padding: 30px 30px 44px 150px
+    top: 120px;
+    left: 30px;
+    width: 172px
   }
 }
 
 @media (max-width:900px) {
 
-  /* mobile: stack  goddess (full image) -> text -> temple (full image) */
+  /* mobile: Home.jpeg covers the whole hero, oval logo sits a little lower in the left corner, text at the bottom */
   .bct-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    min-height: 0;
-    padding: 112px 0 0
-  }
-
-  .bct-hero-bg {
-    position: static;
-    width: 100%;
-    height: auto;
-    background-color: var(--bct-deep);
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat
-  }
-
-  /* full goddess image, nothing cropped */
-  .bct-hero-bg-l {
-    order: 1;
-    height: 400px
-  }
-
-  /* full Home.jpeg, nothing cropped, no empty bands */
-  .bct-hero-bg-r {
-    order: 3;
-    height: auto;
-    aspect-ratio: 1600 / 533;
-    background-size: 100% 100%
-  }
-
-  .bct-hero-bg-r::after {
-    display: none
-  }
-
-  .bct-hero-rtxt {
-    padding: 0 20px
-  }
-
-  .bct-hero .bct-hero-in {
-    order: 2;
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 12px;
-    padding: 22px 0 26px;
-    background: var(--bct-deep)
-  }
-
-  /* centre oval stays hidden on mobile */
-  .bct-hero-oval {
-    display: none
-  }
-
-  .bct-hero-side {
+    min-height: 640px;
     padding: 0
   }
 
-  .bct-hero-left {
-    padding: 0 20px;
-    text-align: center
+  .bct-hero .bct-hero-in {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: end;
+    gap: 14px;
+    padding: 150px 20px 34px;
+    background: none
   }
 
+  .bct-hero-oval {
+    top: 150px;
+    left: 20px;
+    width: 138px;
+    border-width: 4px
+  }
+
+  .bct-hero-left,
   .bct-hero-right {
     padding: 0;
-    align-self: auto;
     text-align: center
   }
 
-  /* smaller fonts */
   .bct-hero h1 {
     font-size: 1.5rem;
     line-height: 1.3
@@ -218,8 +158,18 @@
 }
 
 @media (max-width:480px) {
-  .bct-hero-bg-l {
-    height: 340px
+  .bct-hero {
+    min-height: 600px
+  }
+
+  .bct-hero .bct-hero-in {
+    padding: 140px 16px 28px
+  }
+
+  .bct-hero-oval {
+    top: 140px;
+    left: 16px;
+    width: 115px
   }
 
   .bct-hero h1 {
