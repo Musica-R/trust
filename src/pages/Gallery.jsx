@@ -71,6 +71,12 @@ const newVideos = [
 const videos = [...trustVideos, ...newVideos];
 
 // ======================================
+// WEBSITE INAUGURATION PHOTOS (/public/assets/fev1.JPG ... fev5.JPG)
+// ======================================
+
+const incImages = Array.from({ length: 5 }, (_, i) => `/assets/fes${i + 1}.webp`);
+
+// ======================================
 // PUBLIC PAGE TEXT (English / Malayalam)
 // ======================================
 
@@ -89,6 +95,10 @@ const TEXT = {
     next: "Next photo",
     adminLogin: "Admin login",
     videos: "Our Videos",
+    incEyebrow: "SPECIAL EVENT",
+    incTitle: "Website Inauguration",
+    incIntro: "Moments from the inauguration of our trust website.",
+    incPhoto: "Website inauguration photo",
 
     // ---- admin login ----
     adminAccess: "ADMIN ACCESS",
@@ -162,6 +172,10 @@ const TEXT = {
     next: "അടുത്ത ചിത്രം",
     adminLogin: "അഡ്മിൻ ലോഗിൻ",
     videos: "ഞങ്ങളുടെ വീഡിയോകൾ",
+    incEyebrow: "പ്രത്യേക പരിപാടി",
+    incTitle: "വെബ്സൈറ്റ് ഉദ്ഘാടനം",
+    incIntro: "ഞങ്ങളുടെ ട്രസ്റ്റ് വെബ്സൈറ്റിന്റെ ഉദ്ഘാടന നിമിഷങ്ങൾ.",
+    incPhoto: "വെബ്സൈറ്റ് ഉദ്ഘാടന ചിത്രം",
 
     // ---- admin login ----
     adminAccess: "അഡ്മിൻ ആക്സസ്",
@@ -261,6 +275,9 @@ export default function Gallery() {
 
   // Lightbox (index of the open photo, or null)
   const [lbIndex, setLbIndex] = useState(null);
+
+  // Website inauguration lightbox (index of the open photo, or null)
+  const [incIndex, setIncIndex] = useState(null);
 
   // Videos
   const videoRefs = useRef([]);
@@ -642,14 +659,22 @@ export default function Gallery() {
     );
   }, [images.length]);
 
+  const showIncPrev = useCallback(() => {
+    setIncIndex((i) => (i === null ? i : (i - 1 + incImages.length) % incImages.length));
+  }, []);
+
+  const showIncNext = useCallback(() => {
+    setIncIndex((i) => (i === null ? i : (i + 1) % incImages.length));
+  }, []);
+
   // Pause videos while a photo is open
   useEffect(() => {
-    if (lbIndex !== null) {
+    if (lbIndex !== null || incIndex !== null) {
       videoRefs.current.forEach((element) => {
         if (element) element.pause();
       });
     }
-  }, [lbIndex]);
+  }, [lbIndex, incIndex]);
 
   // ======================================
   // KEYBOARD + SCROLL LOCK
@@ -662,7 +687,11 @@ export default function Gallery() {
         if (confirmImage) setConfirmImage(null);
         else if (showLogin) setShowLogin(false);
         else if (showDashboard) setShowDashboard(false);
+        else if (incIndex !== null) setIncIndex(null);
         else if (lbIndex !== null) setLbIndex(null);
+      } else if (incIndex !== null && !showLogin && !showDashboard) {
+        if (e.key === "ArrowLeft") showIncPrev();
+        if (e.key === "ArrowRight") showIncNext();
       } else if (lbIndex !== null && !showLogin && !showDashboard) {
         if (e.key === "ArrowLeft") showPrev();
         if (e.key === "ArrowRight") showNext();
@@ -671,9 +700,9 @@ export default function Gallery() {
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [confirmImage, showLogin, showDashboard, lbIndex, showPrev, showNext]);
+  }, [confirmImage, showLogin, showDashboard, lbIndex, incIndex, showPrev, showNext, showIncPrev, showIncNext]);
 
-  const layerOpen = lbIndex !== null || showLogin || showDashboard;
+  const layerOpen = lbIndex !== null || incIndex !== null || showLogin || showDashboard;
 
   useEffect(() => {
     if (!layerOpen) return undefined;
@@ -733,6 +762,42 @@ export default function Gallery() {
         title={t.gal.title}
         sub={t.gal.sub}
       />
+
+      {/* ==================================
+          WEBSITE INAUGURATION (1 big photo + 4 small photos)
+      ================================== */}
+
+      <section className="bct-sec gm-inc">
+        <div className="bct-wrap">
+          <div className="gm-heading">
+            <span className="gm-eyebrow">{tx.incEyebrow}</span>
+            <h2>{tx.incTitle}</h2>
+            <i className="gm-heading-line" aria-hidden="true" />
+            <p>{tx.incIntro}</p>
+          </div>
+
+          <div className="gm-inc-grid">
+            {incImages.map((src, i) => (
+              <button
+                type="button"
+                key={src}
+                className={`gm-inc-tile gm-inc-t${i}`}
+                style={{ animationDelay: `${i * 120}ms` }}
+                onClick={() => setIncIndex(i)}
+                aria-label={`${tx.incPhoto} ${i + 1}`}
+              >
+                <img
+                  src={src}
+                  alt={`${tx.incPhoto} ${i + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="gm-inc-over" aria-hidden="true">+</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ==================================
           PHOTO GALLERY
@@ -837,6 +902,63 @@ export default function Gallery() {
           <FaLock />
         </button>
       </div>
+
+      {/* ==================================
+          WEBSITE INAUGURATION LIGHTBOX
+      ================================== */}
+
+      {incIndex !== null && (
+        <div
+          className="gm-lb"
+          role="dialog"
+          aria-modal="true"
+          aria-label={tx.incTitle}
+          onClick={() => setIncIndex(null)}
+        >
+          <button
+            type="button"
+            className="gm-lb-close"
+            aria-label={tx.close}
+            onClick={() => setIncIndex(null)}
+          >
+            <FaTimes />
+          </button>
+
+          <button
+            type="button"
+            className="gm-lb-nav gm-lb-prev"
+            aria-label={tx.prev}
+            onClick={(e) => {
+              e.stopPropagation();
+              showIncPrev();
+            }}
+          >
+            <FaChevronLeft />
+          </button>
+
+          <img
+            src={incImages[incIndex]}
+            alt={`${tx.incPhoto} ${incIndex + 1}`}
+            onClick={(e) => e.stopPropagation()}
+          />
+
+          <button
+            type="button"
+            className="gm-lb-nav gm-lb-next"
+            aria-label={tx.next}
+            onClick={(e) => {
+              e.stopPropagation();
+              showIncNext();
+            }}
+          >
+            <FaChevronRight />
+          </button>
+
+          <span className="gm-lb-count">
+            {incIndex + 1} / {incImages.length}
+          </span>
+        </div>
+      )}
 
       {/* ==================================
           PHOTO LIGHTBOX

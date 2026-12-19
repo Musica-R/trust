@@ -120,49 +120,89 @@
 
 @media (max-width:900px) {
 
-  /* mobile: Home.jpeg covers the whole hero, oval logo sits a little lower in the left corner, text at the bottom */
+  /* mobile only: image fills its area under the navbar (cover), small round deity logo in the left corner,
+     title + subtitle sit on the image (bottom, with a dark fade), the two buttons sit below on the green */
   .bct-hero {
-    min-height: 640px;
-    padding: 0
+    --hero-nav: 104px;
+    --hero-img-h: 95vw;
+    --hero-logo: 64px;
+    height: auto;
+    min-height: 0;
+    padding: 0 0 92px
   }
 
+  .bct-hero-bg {
+    top: var(--hero-nav);
+    bottom: auto;
+    height: var(--hero-img-h);
+    background-size: cover;
+    background-position: center top;
+    background-color: var(--bct-deep)
+  }
+
+  /* dark fade at the bottom of the image so the text stays readable */
+  .bct-hero-bg::after {
+    background: linear-gradient(to top, rgba(12, 32, 22, .92) 0%, rgba(12, 32, 22, .7) 30%, rgba(12, 32, 22, 0) 68%)
+  }
+
+  /* text area = same height as nav + image, text stacks at its bottom (over the image) */
   .bct-hero .bct-hero-in {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    align-content: end;
-    gap: 14px;
-    padding: 150px 20px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    height: calc(var(--hero-nav) + var(--hero-img-h));
+    padding: 0 18px 16px;
     background: none
   }
 
-  .bct-hero-oval {
-    top: 150px;
-    left: 20px;
-    width: 138px;
-    border-width: 4px
+  .bct-hero-side,
+  .bct-hero-right,
+  .bct-hero-rtxt {
+    display: contents
   }
 
-  .bct-hero-left,
-  .bct-hero-right {
-    padding: 0;
-    text-align: center
+  /* buttons: just under the image, on the green */
+  .bct-hero-right .bct-btns {
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    margin: 18px 0 0;
+    justify-content: center;
+    flex-direction: row;
+    align-items: center
+  }
+
+  /* small round deity logo in the left corner of the image */
+  .bct-hero-oval {
+    top: calc(var(--hero-nav) + 12px);
+    left: 14px;
+    width: var(--hero-logo);
+    height: var(--hero-logo);
+    aspect-ratio: 1 / 1;
+    border-width: 3px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .3)
+  }
+
+  .bct-hero-oval img {
+    object-position: center 20%
   }
 
   .bct-hero h1 {
-    font-size: 1.5rem;
+    margin: 0;
+    text-align: center;
+    font-size: 1.2rem;
     line-height: 1.3
   }
 
   .bct-hero-right .bct-hero-sub {
-    font-size: .9rem;
-    line-height: 1.55
-  }
-
-  .bct-hero-right .bct-btns {
-    justify-content: center;
-    flex-direction: row;
-    align-items: center;
-    margin-top: 18px
+    margin: 0;
+    text-align: center;
+    font-size: .8rem;
+    line-height: 1.5
   }
 
   .bct-hero .bct-btn {
@@ -173,25 +213,19 @@
 
 @media (max-width:480px) {
   .bct-hero {
-    min-height: 600px
+    --hero-logo: 56px
   }
 
   .bct-hero .bct-hero-in {
-    padding: 140px 16px 28px
-  }
-
-  .bct-hero-oval {
-    top: 140px;
-    left: 16px;
-    width: 115px
+    padding: 0 14px 14px
   }
 
   .bct-hero h1 {
-    font-size: 1.3rem
+    font-size: 1.08rem
   }
 
   .bct-hero-right .bct-hero-sub {
-    font-size: .85rem
+    font-size: .74rem
   }
 
   .bct-hero .bct-btn {

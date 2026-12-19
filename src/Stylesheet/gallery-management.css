@@ -1058,3 +1058,145 @@
     flex-direction: column;
   }
 }
+
+/* =========================================================
+   WEBSITE INAUGURATION  (1 big photo + 4 small photos)
+   desktop: 4 columns x 2 rows -> big 2x2 tile on the left
+========================================================= */
+
+.gm-inc {
+  background: #fff;
+}
+
+.gm-inc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 250px);
+  gap: 16px;
+}
+
+.gm-inc-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #dfe8dc;
+  border-radius: 6px 28px 6px 28px;
+  box-shadow: 0 10px 26px rgba(20, 41, 29, 0.14);
+  opacity: 0;
+  transform: translateY(24px);
+  animation: gm-tile-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.gm-inc-t0 {
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+  border-radius: 6px 70px 6px 70px;
+}
+
+.gm-inc-t2,
+.gm-inc-t4 {
+  border-radius: 28px 6px 28px 6px;
+}
+
+.gm-inc-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.gm-inc-tile:hover,
+.gm-inc-tile:focus-visible {
+  box-shadow: 0 18px 40px rgba(20, 41, 29, 0.26);
+}
+
+.gm-inc-tile:focus-visible {
+  outline: 3px solid var(--bct-gold, #e0a62b);
+  outline-offset: 3px;
+}
+
+.gm-inc-tile:hover img {
+  transform: scale(1.08);
+}
+
+.gm-inc-over {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--bct-gold, #e0a62b);
+  font-size: 44px;
+  font-weight: 300;
+  background: rgba(20, 41, 29, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gm-inc-tile:hover .gm-inc-over,
+.gm-inc-tile:focus-visible .gm-inc-over {
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .gm-inc-grid {
+    grid-template-rows: repeat(2, 200px);
+  }
+}
+
+/* tablet / mobile: wide tile on top, then 4 small photos in 2 columns */
+@media (max-width: 768px) {
+  .gm-inc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 240px repeat(2, 160px);
+    gap: 12px;
+  }
+
+  .gm-inc-t0 {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+    border-radius: 6px 50px 6px 50px;
+  }
+}
+
+@media (max-width: 520px) {
+  .gm-inc-grid {
+    grid-template-rows: 200px repeat(2, 130px);
+    gap: 10px;
+  }
+
+  .gm-inc-tile {
+    border-radius: 6px 20px 6px 20px;
+  }
+
+  .gm-inc-t0 {
+    border-radius: 6px 40px 6px 40px;
+  }
+
+  .gm-inc-t2,
+  .gm-inc-t4 {
+    border-radius: 20px 6px 20px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-inc-tile {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .gm-inc-tile img {
+    transition: none;
+  }
+}

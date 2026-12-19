@@ -74,6 +74,21 @@ function Timeline({ lang }) {
   );
 }
 
+/* true on mobile / small tablets (same breakpoint as the mobile hero CSS) */
+function useIsMobile(query = "(max-width: 900px)") {
+  const get = () => typeof window !== "undefined" && window.matchMedia ? window.matchMedia(query).matches : false;
+  const [mobile, setMobile] = useState(get);
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const mq = window.matchMedia(query);
+    const on = () => setMobile(mq.matches);
+    on();
+    if (mq.addEventListener) mq.addEventListener("change", on); else mq.addListener(on);
+    return () => { if (mq.removeEventListener) mq.removeEventListener("change", on); else mq.removeListener(on); };
+  }, [query]);
+  return mobile;
+}
+
 const prefersReduced = () =>
   typeof window !== "undefined" &&
   window.matchMedia &&
@@ -311,6 +326,7 @@ export default function Home() {
   const sh = t.homeShrine || {};
   const qt = t.homeQuotes || { items: [] };
   const [tab, setTab] = useState(0);
+  const isMobile = useIsMobile();
 
   const onImgError = (e) => {
     if (e.currentTarget.dataset.fb) return;
@@ -322,9 +338,9 @@ export default function Home() {
     <>
 
 
-      {/* Hero: Home.jpeg covers the whole section, deity oval logo in the centre, text at the bottom */}
+      {/* Hero: Home1.jpeg (desktop) / Home2.jpg (mobile) background, deity oval logo in the centre, text at the bottom */}
       <section className="bct-hero">
-        <div className="bct-hero-bg" style={{ backgroundImage: "url(/assets/Home1.jpeg)" }} />
+        <div className="bct-hero-bg" style={{ backgroundImage: isMobile ? "url(/assets/Home2.jpeg)" : "url(/assets/Home1.jpeg)" }} />
 
         <div className="bct-wrap bct-hero-in">
           <div className="bct-hero-side bct-hero-left">
